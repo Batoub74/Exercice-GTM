@@ -53,3 +53,25 @@ function versItem(x) {
 
 }
 
+shopHooks.viewItem = function (data) {
+
+  dataLayer.push({ ecommerce: null });
+
+  dataLayer.push({
+
+    event: "view_item",
+
+    ecommerce: {
+
+      currency: "EUR",
+
+      value: data.product.price,
+
+      items: [versItem(data.product)]
+
+    }
+
+  });
+
+};
+
