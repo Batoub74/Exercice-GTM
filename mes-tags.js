@@ -106,3 +106,27 @@ shopHooks.addToCart = function (data) {
   });
 
 };
+
+shopHooks.beginCheckout = function (data) {
+
+  dataLayer.push({ ecommerce: null });
+
+  dataLayer.push({
+
+    event: "begin_checkout",
+
+    ecommerce: {
+
+      currency: "EUR",
+
+      value: data.totals.subtotal - data.totals.discount,
+
+      coupon: data.totals.coupon || undefined,
+
+      items: data.lines.map(versItem)
+
+    }
+
+  });
+
+};
